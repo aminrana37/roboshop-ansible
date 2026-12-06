@@ -6,8 +6,8 @@ Wants=network-online.target
 
 [Service]
 User={{ app_user }}
-Environment=MONGO=true
-Environment=MONGO_URL=mongodb://{{ mongodb_host }}:{{ mongodb_port }}/catalogue
+Environment=MONGO="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:MONGO token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}"
+Environment=MONGO_URL="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:MONGO_URL token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}"
 ExecStart=/usr/bin/node {{ app_directory }}/server.js
 WorkingDirectory={{ app_directory }}
 SyslogIdentifier=catalogue
