@@ -6,8 +6,11 @@ Wants=network-online.target
 
 [Service]
 User={{ app_user }}
-Environment=CART_ENDPOINT={{ cart_host }}:{{ cart_port }}
-Environment=DB_HOST={{ mysql_host }}
+
+{% for item in systemd_service_variables %}
+        Environment={{ item }}="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:{{ item }} token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}"
+{% endfor %}
+
 ExecStart=/usr/bin/java -jar {{ app_directory }}/shipping.jar
 WorkingDirectory={{ app_directory }}
 SyslogIdentifier=shipping
