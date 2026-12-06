@@ -6,8 +6,11 @@ Wants=network-online.target
 
 [Service]
 User={{ app_user }}
-Environment=MONGO="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:MONGO token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}"
-Environment=MONGO_URL="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:MONGO_URL token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}"
+
+{% for item in systemd_service_variables %}
+        Environment={{ item }}="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:{{ item }} token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}"
+{% endfor %}
+
 ExecStart=/usr/bin/node {{ app_directory }}/server.js
 WorkingDirectory={{ app_directory }}
 SyslogIdentifier=catalogue
