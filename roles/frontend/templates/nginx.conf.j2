@@ -51,7 +51,7 @@ http {
 
 {% for service in backend_services %}
         location /api/{{ service }}/ {
-            proxy_pass {{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:{{ service }}_url token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}/;
+            proxy_pass {{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:{{ service }} token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}/;
         }
 {% endfor %}
 
