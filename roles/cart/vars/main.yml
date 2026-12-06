@@ -1,0 +1,4 @@
+systemd_service_variables:
+  - CATALOGUE_HOST
+  - CATALOGUE_PORT
+  - REDIS_HOST
