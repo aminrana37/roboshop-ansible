@@ -2,9 +2,11 @@
 Description = User Service
 [Service]
 User=roboshop
-Environment=MONGO=true
-Environment=REDIS_URL='redis://{{ redis_ip }}:6379'
-Environment=MONGO_URL="mongodb://{{ mongodb_ip }}:27017/users"
+
+{% for item in systemd_service_variables %}
+        Environment={{ item }}="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:{{ item }} token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}"
+{% endfor %}
+
 ExecStart=/bin/node /app/server.js
 SyslogIdentifier=user
 

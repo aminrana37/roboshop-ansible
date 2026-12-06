@@ -1,0 +1,5 @@
+systemd_service_variables:
+  - MONGO
+  - MONGO_URL
+  - REDIS_URL
+
