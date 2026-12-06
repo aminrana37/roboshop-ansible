@@ -1,0 +1,8 @@
+systemd_service_variables:
+  - CART_HOST
+  - CART_PORT
+  - USER_HOST
+  - USER_PORT
+  - AMQP_HOST
+  - AMQP_USER
+  - AMQP_PASS

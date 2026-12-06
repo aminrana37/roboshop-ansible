@@ -8,13 +8,9 @@ Wants=network-online.target
 User={{ app_user }}
 WorkingDirectory={{ app_directory }}
 
-Environment=CART_HOST={{ cart_host }}
-Environment=CART_PORT={{ cart_port }}
-Environment=USER_HOST={{ user_host }}
-Environment=USER_PORT={{ user_port }}
-Environment=AMQP_HOST={{ rabbitmq_host }}
-Environment=AMQP_USER={{ rabbitmq_user }}
-Environment=AMQP_PASS={{ rabbitmq_password }}
+{% for item in systemd_service_variables %}
+        Environment={{ item }}="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:{{ item }} token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}"
+{% endfor %}
 
 ExecStart={{ payment_venv }}/bin/uwsgi --ini payment.ini
 SyslogIdentifier=payment
