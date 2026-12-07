@@ -6,3 +6,6 @@ systemd_service_variables:
   - AMQP_HOST
   - AMQP_USER
   - AMQP_PASS
+
+service_username: roboshop
+service_startup_command: /usr/local/bin/uwsgi --ini payment.ini

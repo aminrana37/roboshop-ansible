@@ -1,20 +1,16 @@
-
 [Unit]
-Description=Payment Service
-After=network-online.target
-Wants=network-online.target
-
+Description = {{ component_name | title }} Service
 [Service]
-User={{ app_user }}
-WorkingDirectory={{ app_directory }}
+User= {{ service_username }}
+WorkingDirectory=/app
 
 {% for item in systemd_service_variables %}
         Environment={{ item }}="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:{{ item }} token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}"
 {% endfor %}
 
-ExecStart={{ payment_venv }}/bin/uwsgi --ini payment.ini
-SyslogIdentifier=payment
-Restart=on-failure
+ExecStart={{ service_startup_command }}
+ExecStop=/bin/kill -9 $MAINPID
+SyslogIdentifier={{ component_name }}
 
 [Install]
 WantedBy=multi-user.target

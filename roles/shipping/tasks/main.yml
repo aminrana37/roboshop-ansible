@@ -43,7 +43,7 @@
 
 - name: Configure Shipping service
   ansible.builtin.template:
-    src: shipping.service.j2
+    src: component.service.j2
     dest: /etc/systemd/system/shipping.service
   
 

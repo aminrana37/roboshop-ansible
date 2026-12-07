@@ -1,4 +1,6 @@
 systemd_service_variables:
   - CART_ENDPOINT
   - DB_HOST
-  
+
+service_username: roboshop
+service_startup_command: /usr/bin/java -jar /app/shipping.jar 

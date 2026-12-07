@@ -2,3 +2,6 @@ systemd_service_variables:
   - CATALOGUE_HOST
   - CATALOGUE_PORT
   - REDIS_HOST
+
+service_username: roboshop
+service_startup_command: "/bin/node /app/server.js"
