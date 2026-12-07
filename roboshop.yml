@@ -1,4 +1,4 @@
-- name: "{{ component}} setup" 
+- name: "{{ component_name }} setup" 
   hosts: all
   become: true
   roles:
