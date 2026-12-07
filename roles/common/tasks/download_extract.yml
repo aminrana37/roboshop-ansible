@@ -1,16 +1,16 @@
 ---
 - name: Download {{ component }} application
   ansible.builtin.get_url:
-    url: "https://roboshop-artifacts.s3.amazonaws.com/{{ component }}-v3.zip"
-    dest: "/tmp/{{ component }}.zip"
+    url: "https://roboshop-artifacts.s3.amazonaws.com/{{ component_name }}-v3.zip"
+    dest: "/tmp/{{ component_name }}.zip"
 
 - name: Create application directory
   ansible.builtin.file:
     path: "{{ app_directory | default('/app') }}"
     state: directory
 
-- name: Extract {{ component }} application
+- name: Extract {{ component_name }} application
   ansible.builtin.unarchive:
-    src: "/tmp/{{ component }}.zip"
+    src: "/tmp/{{ component_name }}.zip"
     dest: "{{ app_directory | default('/app') }}"
     remote_src: true

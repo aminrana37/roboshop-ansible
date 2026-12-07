@@ -1,16 +1,18 @@
 [Unit]
-Description = {{ component_name | title }} Service
-[Service]
-User= {{ service_username }}
-WorkingDirectory=/app
+Description={{ component_name | title }} Service
+After=network.target
 
-{% for item in systemd_service_variables %}
-        Environment={{ item }}="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-{{env}}/{{component_name}}:{{ item }} token={{ vault_token }} url=http://vault-private.mdevsecops.online:8200') }}"
+[Service]
+User={{ service_username }}
+WorkingDirectory={{ app_directory | default('/app') }}
+
+{% for item in systemd_service_variables | default([]) %}
+Environment={{ item }}="{{ lookup('community.hashi_vault.hashi_vault', 'secret=roboshop-' ~ env ~ '/' ~ component_name ~ ':' ~ item, token=vault_token, url='http://vault-private.mdevsecops.online:8200') }}"
 {% endfor %}
 
 ExecStart={{ service_startup_command }}
-ExecStop=/bin/kill -9 $MAINPID
 SyslogIdentifier={{ component_name }}
+Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
