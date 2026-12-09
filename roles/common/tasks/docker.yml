@@ -22,24 +22,25 @@
 - name: Get Secrets For This App
   ansible.builtin.set_fact:
     component_secret: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-{{ env  }}/data/{{ component_name  }} token={{ vault_token  }}')}}"
+    component: "{{ component | regex_replace('-docker', '') }}"
   vars:
-    component: "{{ component }}"
+    component: "{{ component_name | regex_replace('-docker', '') }}"
 
 - name: Create Container Secret
   ansbile.builtin.lineinfile:
-    path: /opt/{{ component_name }}.env
+    path: /opt/{{ component }}.env
     line: "{{item.key}}={{item.value}}"
     create: yes
   loop: "{{ component_secrets|dict2items }}"
 
-- name: Run Frontend Docker
+- name: Run Container
   community.docker.docker_container:
-    name: frontend
-    image: public.ecr.aws/w8x4g9h7/roboshop-v3/frontend
+    name: "{{ component }}"
+    image: public.ecr.aws/w8x4g9h7/roboshop-v3/{{ component }}
     state: started
     recreate: true
     ports:
-      - "80:80"
-    env_files: /opt/{{ component_name }}.env
+      - "{{ app_port }}:{{  app_port }}"
+    env_files: /opt/{{ component }}.env
 
   
