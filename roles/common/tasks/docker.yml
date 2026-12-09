@@ -19,3 +19,27 @@
     state: started
     enabled: yes
 
+- name: Get Secrets For This App
+  ansible.builtin.set_fact:
+    component_secret: "{{ lookup('community.hashi_vault.hashi_vault', 'roboshop-{{ env  }}/data/{{ component_name  }} token={{ vault_token  }}')}}"
+  vars:
+    component: "{{ component }}"
+
+- name: Create Container Secret
+  ansbile.builtin.lineinfile:
+    path: /opt/{{ component_name }}.env
+    line: "{{item.key}}={{item.value}}"
+    create: yes
+  loop: "{{ component_secrets|dict2items }}"
+
+- name: Run Frontend Docker
+  community.docker.docker_container:
+    name: frontend
+    image: public.ecr.aws/w8x4g9h7/roboshop-v3/frontend
+    state: started
+    recreate: true
+    ports:
+      - "80:80"
+    env_files: /opt/{{ component_name }}.env
+
+  
