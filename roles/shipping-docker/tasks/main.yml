@@ -5,3 +5,16 @@
   vars:
     app_port: 8080
   
+- name: Load Schema
+  community.docker.docker_container:
+    name: "shipping-{{ item }}"
+    image: public.ecr.aws/w8x4g9h7/roboshop-v3/schema-load
+    state: started
+    recreate: true
+    env_files: /opt/shipping.env
+    env:
+      SCHEMA_FILE: "db/{{ item }}.sql"
+  loop:
+    - app-user
+    - schema
+    - master-data
