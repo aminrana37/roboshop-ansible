@@ -5,7 +5,7 @@
 - name: Download Docker Repo File
   ansible.builtin.get_url:
     url: https://download.docker.com/linux/rhel/docker-ce.repo
-    destination: /etc/yum.repos.d/docker.repo
+    dest: /etc/yum.repos.d/docker.repo
 
 - name: Install Docker
   ansible.builtin.dnf:
