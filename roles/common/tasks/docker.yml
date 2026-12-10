@@ -31,7 +31,7 @@
     component: "{{ component_name | regex_replace('-docker', '') }}"
 
 - name: Create Container Secret
-  ansbile.builtin.lineinfile:
+  ansible.builtin.lineinfile:
     path: /opt/{{ component }}.env
     line: "{{item.key}}={{item.value}}"
     create: yes
